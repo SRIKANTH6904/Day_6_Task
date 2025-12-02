@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JS Copy Notes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white p-6">
+
+<h1 class="text-3xl font-bold text-blue-400 mb-6">Copy Methods in JavaScript</h1>
+
+<div class="space-y-10">
+
+<!-- Task 1 -->
+<div class="p-6 rounded-xl bg-gray-800 border border-blue-600">
+  <h2 class="text-xl font-semibold text-blue-300">
+    Task 1: Shallow Copy (Array) using slice()</h2>
+
+  <pre class="bg-black text-green-400 p-4 rounded-lg overflow-x-auto">
+const original = [10, 20, 30];
+const copySlice = original.slice();
+copySlice[1] = 777;
+console.log(original, copySlice);
+  </pre>
+</div>
+
+<!-- Task 2 -->
+<div class="p-6 rounded-xl bg-gray-800 border border-purple-600">
+  <h2 class="text-xl font-semibold text-purple-300">
+    Task 2: Shallow Copy (Object) using Object.assign()</h2>
+
+  <pre class="bg-black text-green-400 p-4 rounded-lg overflow-x-auto">
+const originalObj = {
+  name: "Alice",
+  address: { city: "Chennai" },
+};
+
+const shallowCopy = Object.assign({}, originalObj);
+shallowCopy.address.city = "Bengaluru";
+console.log(originalObj, shallowCopy);
+  </pre>
+</div>
+
+<!-- Task 3 -->
+<div class="p-6 rounded-xl bg-gray-800 border border-green-600">
+  <h2 class="text-xl font-semibold text-green-300">Task 3: Deep Copy using JSON.parse(JSON.stringify())</h2>
+
+  <pre class="bg-black text-green-400 p-4 rounded-lg overflow-x-auto">
+const arr = [
+  { id: 1, item: "Book" },
+  { id: 2, item: "Pen" }
+];
+
+const deepCopy = JSON.parse(JSON.stringify(arr));
+deepCopy[0].item = "Notebook";
+console.log(arr, deepCopy);
+  </pre>
+</div>
+
+<!-- Task 4 -->
+<div class="p-6 rounded-xl bg-gray-800 border border-pink-600">
+  <h2 class="text-xl font-semibold text-pink-300">Task 4: Deep Copy using structuredClone()</h2>
+
+  <pre class="bg-black text-green-400 p-4 rounded-lg overflow-x-auto">
+const user = {
+  name: "Bob",
+  skills: ["JS", "HTML"]
+};
+
+const deepClone = structuredClone(user);
+deepClone.skills.push("React");
+
+console.log(user, deepClone);
+  </pre>
+</div>
+
+<!-- Task 5 -->
+<div class="p-6 rounded-xl bg-gray-800 border border-yellow-600">
+  <h2 class="text-xl font-semibold text-yellow-300">Task 5: Compare All Methods</h2>
+
+  <pre class="bg-black text-green-400 p-4 rounded-lg overflow-x-auto">
+const obj = {
+  title: "Sample",
+  meta: { views: 100 }
+};
+
+const spreadCopy = { ...obj };
+const jsonCopy = JSON.parse(JSON.stringify(obj));
+const structCopy = structuredClone(obj);
+
+spreadCopy.meta.views = 9999;
+
+console.log(obj, jsonCopy, structCopy);
+  </pre>
+</div>
+
+</div>
+
+</body>
+</html>
